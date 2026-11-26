@@ -56,9 +56,9 @@ if(target){
   if(cancelled)return;
   const startAt=performance.now();
   label.setAttribute('aria-live','polite');
-  label.textContent='Opening '+store+' in 3 seconds…';
-  interval=setInterval(()=>{const n=Math.max(1,Math.ceil((3000-(performance.now()-startAt))/1000));label.textContent='Opening '+store+' in '+n+' second'+(n===1?'':'s')+'…';},250);
-  timeout=setTimeout(()=>{clearInterval(interval);if(cancelled||document.visibilityState==='hidden')return;label.textContent='Tap '+store+' if it does not open automatically.';location.assign(target.href);},3000);
+  label.textContent='Opening '+store+' in 2 seconds…';
+  interval=setInterval(()=>{const n=Math.max(1,Math.ceil((2000-(performance.now()-startAt))/1000));label.textContent='Opening '+store+' in '+n+' second'+(n===1?'':'s')+'…';},250);
+  timeout=setTimeout(()=>{clearInterval(interval);if(cancelled||document.visibilityState==='hidden')return;label.textContent='Tap '+store+' if it does not open automatically.';location.assign(target.href);},2000);
  }
  for(const id of ['google','ios'])document.getElementById(id).addEventListener('click',cancel);
  window.addEventListener('pagehide',cancel);
